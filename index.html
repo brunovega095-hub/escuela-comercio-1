@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escuela de Comercio N°1 "Dr. José Ingenieros" | San Pedro de Jujuy</title>
+  <meta name="description" content="Página institucional de la Escuela de Comercio N°1 Dr. José Ingenieros, San Pedro de Jujuy.">
+  <style>
+    :root {
+      --azul: #1d3557;
+      --azul-claro: #457b9d;
+      --celeste: #a8dadc;
+      --crema: #f8f6f1;
+      --texto: #222;
+      --acento: #e6a817;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--crema);
+      line-height: 1.6;
+    }
+    a { color: var(--azul-claro); }
+
+    /* Encabezado */
+    header {
+      background: var(--azul);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .barra {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .8rem 1.2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: #fff; }
+    .escudo {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--acento); color: var(--azul);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .logo span { font-weight: 700; line-height: 1.2; }
+    .logo small { display: block; font-weight: 400; opacity: .8; font-size: .8rem; }
+    nav ul { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--acento); }
+
+    /* Portada */
+    .portada {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 1.2rem 4rem;
+    }
+    .portada h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: .5rem; }
+    .portada p { font-size: 1.15rem; opacity: .95; max-width: 700px; margin: 0 auto 1.8rem; }
+    .boton {
+      display: inline-block;
+      background: var(--acento);
+      color: var(--azul);
+      padding: .75rem 1.6rem;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .boton:hover { filter: brightness(1.08); }
+
+    /* Secciones */
+    section { padding: 3.5rem 1.2rem; }
+    .contenedor { max-width: 1100px; margin: auto; }
+    h2 {
+      color: var(--azul);
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      border-left: 6px solid var(--acento);
+      padding-left: .7rem;
+    }
+    .alterna { background: #fff; }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .tarjeta {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 3px 12px rgba(0,0,0,.08);
+      border-top: 5px solid var(--azul-claro);
+    }
+    .alterna .tarjeta { background: var(--crema); }
+    .tarjeta h3 { color: var(--azul); margin-bottom: .4rem; }
+    .icono { font-size: 2rem; margin-bottom: .4rem; }
+
+    .valores { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    .valores span {
+      background: var(--celeste);
+      color: var(--azul);
+      padding: .35rem .9rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    .noticia small { color: #777; }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    form { display: grid; gap: .8rem; }
+    input, textarea {
+      width: 100%;
+      padding: .7rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font: inherit;
+    }
+    button {
+      background: var(--azul);
+      color: #fff;
+      border: none;
+      padding: .8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--azul-claro); }
+    #mensaje-ok { color: green; font-weight: 600; display: none; }
+
+    footer {
+      background: var(--azul);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: .9rem;
+    }
+    footer p + p { opacity: .75; margin-top: .3rem; }
+
+    @media (max-width: 640px) {
+      nav ul { gap: .8rem; font-size: .95rem; }
+      .portada { padding: 3.5rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="barra">
+      <a href="#inicio" class="logo">
+        <div class="escudo">EC1</div>
+        <span>Escuela de Comercio N°1<small>"Dr. José Ingenieros"</small></span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#oferta">Oferta educativa</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="portada" id="inicio">
+    <h1>Escuela de Comercio N°1 "Dr. José Ingenieros"</h1>
+    <p>Educación secundaria pública en San Pedro de Jujuy. Formamos estudiantes con conocimientos, valores y herramientas para su futuro.</p>
+    <a href="#oferta" class="boton">Conocé nuestra propuesta</a>
+  </div>
+
+  <section id="nosotros">
+    <div class="contenedor">
+      <h2>Nosotros</h2>
+      <p>Somos una institución de nivel secundario de la ciudad de San Pedro de Jujuy, provincia de Jujuy. Nuestra escuela lleva el nombre del Dr. José Ingenieros, médico, psicólogo y pensador argentino, autor de <em>El hombre mediocre</em>, que defendió la educación, el pensamiento crítico y los ideales como motor de la sociedad.</p>
+      <p style="margin-top:.8rem">Trabajamos para que cada estudiante desarrolle sus capacidades, construya su proyecto de vida y participe activamente en su comunidad.</p>
+      <div class="valores">
+        <span>Respeto</span>
+        <span>Compromiso</span>
+        <span>Pensamiento crítico</span>
+        <span>Inclusión</span>
+        <span>Trabajo en equipo</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="oferta" class="alterna">
+    <div class="contenedor">
+      <h2>Oferta educativa</h2>
+      <div class="tarjetas">
+        <div class="tarjeta">
+          <div class="icono">📘</div>
+          <h3>Ciclo Básico</h3>
+          <p>Primero, segundo y tercer año. Formación general en todas las áreas del conocimiento.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">📊</div>
+          <h3>Ciclo Orientado</h3>
+          <p>Formación orientada en economía, administración y gestión, de acuerdo con la tradición comercial de la escuela.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">🌙</div>
+          <h3>EPJA – Turno noche</h3>
+          <p>Educación Permanente de Jóvenes y Adultos, para quienes desean terminar sus estudios secundarios.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">💻</div>
+          <h3>Tecnología y TIC</h3>
+          <p>Espacios de Educación Tecnológica, alfabetización digital y uso responsable de la tecnología.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="noticias">
+    <div class="contenedor">
+      <h2>Noticias</h2>
+      <div class="tarjetas">
+        <div class="tarjeta noticia">
+          <small>Diciembre 2026</small>
+          <h3>Cierre del ciclo lectivo</h3>
+          <p>Se acerca el final del año escolar. Consultá en secretaría el cronograma de mesas de examen.</p>
+        </div>
+        <div class="tarjeta noticia">
+          <small>2026</small>
+          <h3>Primeros Pasos Digitales</h3>
+          <p>Proyecto institucional de alfabetización digital e inteligencia artificial para docentes.</p>
+        </div>
+        <div class="tarjeta noticia">
+          <small>2027</small>
+          <h3>Inscripciones</h3>
+          <p>Próximamente se informarán las fechas de inscripción para el ciclo lectivo 2027.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="alterna">
+    <div class="contenedor">
+      <h2>Contacto</h2>
+      <div class="contacto-grid">
+        <div>
+          <p><strong>📍 Ubicación:</strong> San Pedro de Jujuy, Jujuy, Argentina (CP 4500)</p>
+          <p><strong>🕐 Turnos:</strong> Mañana, tarde y noche</p>
+          <p><strong>✉️ Correo:</strong> [completar correo institucional]</p>
+          <p><strong>📞 Teléfono:</strong> [completar teléfono]</p>
+        </div>
+        <form id="form-contacto">
+          <input type="text" placeholder="Nombre y apellido" required>
+          <input type="email" placeholder="Correo electrónico" required>
+          <textarea rows="4" placeholder="Tu mensaje" required></textarea>
+          <button type="submit">Enviar mensaje</button>
+          <p id="mensaje-ok">¡Gracias! Tu mensaje fue registrado.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="anio"></span> Escuela de Comercio N°1 "Dr. José Ingenieros" – San Pedro de Jujuy</p>
+    <p>Página realizada como proyecto en GitHub Pages</p>
+  </footer>
+
+  <script>
+    document.getElementById('anio').textContent = new Date().getFullYear();
+    document.getElementById('form-contacto').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('mensaje-ok').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
